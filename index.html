@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCare – Hệ Thống Chăm Sóc Cây Trồng & AI Plant Advisor</title>
+    <!-- Phông chữ Google Fonts Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER & NAVBAR -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9A9 9 0 0 1 3 11a9 9 0 0 1 9-9Z"></path>
+                        <path d="M12 22V12"></path>
+                        <path d="M12 12c-2.5 0-4.5-2-4.5-4.5 0 0 2-1 4.5 1"></path>
+                        <path d="M12 12c2.5 0 4.5-2 4.5-4.5 0 0-2-1-4.5 1"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">GreenCare</div>
+                    <div class="brand-subtitle">Smart Garden & AI Plant Advisor</div>
+                </div>
+            </div>
+
+            <nav class="nav-tabs" id="navTabs">
+                <button class="nav-tab active" data-tab="tab-advisor">
+                    <span class="tab-icon">🌿</span>
+                    <span class="tab-label">AI Plant Advisor</span>
+                    <span class="badge-grounding">Search Grounding</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-plant-library">
+                    <span class="tab-icon">🧪</span><span class="tab-label">Dữ Liệu Cây</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-garden">
+                    <span class="tab-icon">🏡</span>
+                    <span class="tab-label">Vườn Của Tôi</span>
+                    <span class="garden-count-badge" id="gardenCountBadge">3</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-schedule">
+                    <span class="tab-icon">💧</span>
+                    <span class="tab-label">Lịch Chăm Sóc</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-handbook">
+                    <span class="tab-icon">📖</span>
+                    <span class="tab-label">Cẩm Nang Bệnh</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-settings">
+                    <span class="tab-icon">⚙️</span>
+                    <span class="tab-label">Cấu Hình & Chi Phí</span>
+                </button>
+            </nav>
+
+            <div class="header-status">
+                <div class="cost-badge" title="Chế độ bảo vệ chi phí hoạt động 100% trên hạn mức miễn phí">
+                    <span class="cost-icon">🛡️</span>
+                    <span class="cost-text">Free Tier Only (0đ)</span>
+                </div>
+                <div class="status-indicator" id="systemStatusPill" title="Trạng thái kết nối máy chủ AI">
+                    <span class="status-dot pulsing"></span>
+                    <span class="status-text" id="systemStatusText">Đang kết nối backend...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- ========================================================
+             TAB 1: AI PLANT ADVISOR (TRỢ LÝ TƯ VẤN CÂY TRỒNG AI)
+             ======================================================== -->
+        <section class="tab-pane active" id="tab-advisor">
+            <!-- Hero Banner -->
+            <div class="advisor-hero">
+                <div class="advisor-hero-text">
+                    <div class="badge-tag">
+                        <span class="sparkle">✨</span> Trợ Lý AI Nông Nghiệp Thông Minh Thực Sự
+                    </div>
+                    <h1>AI Plant Advisor – Chuyên Gia Tư Vấn Điều Kiện Cây Trồng</h1>
+                    <p>Ứng dụng <strong>Gemini AI</strong> kết hợp <strong>Google Search Grounding</strong> để truy xuất, đối chiếu dữ liệu khoa học từ các Viện nghiên cứu, Trường Đại học Nông nghiệp và Cục Trồng trọt Việt Nam trong thời gian thực.</p>
+                </div>
+                <div class="advisor-hero-features">
+                    <div class="feature-item">
+                        <span class="f-icon">🌐</span>
+                        <div>
+                            <strong>Search Grounding</strong>
+                            <span>Tìm kiếm & xác thực dữ liệu Internet</span>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="f-icon">🎓</span>
+                        <div>
+                            <strong>Kiểm Chứng Khoa Học</strong>
+                            <span>Ưu tiên VNUA, FAVRI, Cục Trồng trọt</span>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="f-icon">📊</span>
+                        <div>
+                            <strong>Biểu Đồ Thông Số</strong>
+                            <span>Dải nhiệt độ, độ ẩm, ánh sáng trực quan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cost-Saving & Quota Control Bar (Tuân thủ chế độ tiết kiệm chi phí) -->
+            <div class="card cost-control-card">
+                <div class="cost-control-header">
+                    <div class="cost-status-left">
+                        <span class="cost-shield-icon">🛡️</span>
+                        <div>
+                            <strong>Chế Độ Tiết Kiệm Chi Phí (Free Tier Only)</strong>
+                            <span class="cost-desc">Chỉ gọi AI khi bấm nút phân tích • Tự động lưu bộ nhớ đệm • Tuyệt đối không phát sinh cước phí</span>
+                        </div>
+                    </div>
+                    <div class="quota-progress-wrap">
+                        <div class="quota-meta">
+                            <span>Hạn mức hôm nay:</span>
+                            <strong id="quotaUsageText">0 / 25 lượt</strong>
+                        </div>
+                        <div class="quota-bar">
+                            <div class="quota-fill" id="quotaFillBar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Warning banner when nearing limit (>= 80%) -->
+                <div class="quota-warning-banner" id="quotaNearLimitWarning" style="display: none;">
+                    ⚠️ <strong>Cảnh báo hạn mức:</strong> Bạn đã sử dụng <span id="quotaPercentText">80%</span> hạn mức tra cứu miễn phí hôm nay. Hãy tận dụng kết quả đã lưu trong bộ nhớ đệm bên dưới để tránh cạn kiệt hạn mức.
+                </div>
+
+                <!-- Cached History Quick Access -->
+                <div class="cached-history-bar" id="cachedHistoryBar">
+                    <span class="cache-label">📦 Bộ nhớ đệm (Xem lại tức thì – 0đ / 0 API call):</span>
+                    <div class="cache-chips" id="cacheChipsContainer">
+                        <span class="cache-empty-hint">Chưa có kết quả nào trong bộ nhớ đệm. Kết quả phân tích sẽ được tự động lưu tại đây.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Query Input Card -->
+            <div class="card query-card">
+                <div class="card-header">
+                    <h2><span class="section-num">1</span> Nhập Thông Tin Cây Trồng & Điều Kiện Canh Tác</h2>
+                    <span class="card-hint">Cung cấp càng chi tiết, AI phân tích càng chính xác cho khu vực của bạn</span>
+                </div>
+
+                <form id="advisorForm" class="advisor-form" onsubmit="return false;">
+                    <div class="form-row">
+                        <!-- Tên hoặc mô tả cây -->
+                        <div class="form-group flex-2">
+                            <label for="plantNameInput">Tên cây hoặc mô tả loại cây trồng <span class="required">*</span></label>
+                            <div class="input-with-icon">
+                                <span class="input-icon">🌱</span>
+                                <input type="text" id="plantNameInput" placeholder="Ví dụ: Rau cải ngọt, Rau xà lách mỡ, Cà chua bi, Cây dâu tây..." required autocomplete="off">
+                            </div>
+                            <!-- Preset Buttons for Quick Testing -->
+                            <div class="quick-presets">
+                                <span class="preset-label">Mẫu kiểm tra yêu cầu:</span>
+                                <button type="button" class="preset-btn" data-plant="Rau cải xanh" data-stage="leaf_growth" data-env="garden" data-soil="loam" data-region="north">🥬 Rau cải xanh (Vụ Đông Bắc)</button>
+                                <button type="button" class="preset-btn" data-plant="Rau xà lách" data-stage="leaf_growth" data-env="balcony" data-soil="organic_potting" data-region="dalat">🥗 Rau xà lách (Ban công / Khí hậu mát)</button>
+                                <button type="button" class="preset-btn" data-plant="Cà chua" data-stage="flowering_fruiting" data-env="garden" data-soil="loam" data-region="north">🍅 Cà chua (Thời kỳ ra hoa đậu quả)</button>
+                            </div>
+                        </div>
+
+                        <!-- Giai đoạn sinh trưởng -->
+                        <div class="form-group flex-1">
+                            <label for="growthStageSelect">Giai đoạn sinh trưởng <span class="required">*</span></label>
+                            <select id="growthStageSelect" required>
+                                <option value="seedling">Gieo hạt & Cây con (1 - 15 ngày)</option>
+                                <option value="leaf_growth" selected>Sinh trưởng thân lá mạnh mẽ</option>
+                                <option value="flowering_fruiting">Ra hoa & Đậu quả / Nuôi củ</option>
+                                <option value="harvesting">Chuẩn bị thu hoạch</option>
+                                <option value="all_stages">Toàn bộ chu kỳ sinh trưởng</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <!-- Môi trường trồng -->
+                        <div class="form-group flex-1">
+                            <label for="envSelect">Môi trường trồng <span class="required">*</span></label>
+                            <select id="envSelect" required>
+                                <option value="garden" selected>Ngoài vườn / Đất luống tự nhiên</option>
+                                <option value="balcony">Ban công / Sân thượng (Chậu xốp, khay nhựa)</option>
+                                <option value="indoor">Trong nhà / Cạnh cửa sổ (Có kính)</option>
+                                <option value="greenhouse">Nhà kính / Nhà màng nông nghiệp</option>
+                                <option value="hydroponic">Hệ thống Thủy canh / Khí canh</option>
+                            </select>
+                        </div>
+
+                        <!-- Loại đất -->
+                        <div class="form-group flex-1">
+                            <label for="soilSelect">Loại đất / Giá thể trồng <span class="required">*</span></label>
+                            <select id="soilSelect" required>
+                                <option value="loam" selected>Đất thịt nhẹ / Đất phù sa màu mỡ</option>
+                                <option value="sandy_loam">Đất cát pha thoát nước tốt</option>
+                                <option value="organic_potting">Đất mùn hữu cơ phối trộn (Tribat, xơ dừa, trấu hun)</option>
+                                <option value="basalt_red">Đất đỏ Bazan vùng đồi / Tây Nguyên</option>
+                                <option value="clay">Đất sét nặng (Thoát nước kém)</option>
+                            </select>
+                        </div>
+
+                        <!-- Khu vực trồng -->
+                        <div class="form-group flex-1">
+                            <label for="regionSelect">Khu vực địa lý / Vùng khí hậu <span class="required">*</span></label>
+                            <select id="regionSelect" required>
+                                <option value="north" selected>Miền Bắc (4 mùa, vụ Đông - Xuân lạnh)</option>
+                                <option value="central">Miền Trung (Mùa hè gió Lào khô nóng, mùa mưa bão)</option>
+                                <option value="south">Miền Nam (Nhiệt đới 2 mùa mưa / nắng quanh năm)</option>
+                                <option value="dalat">Tây Nguyên / Vùng núi cao mát mẻ (Đà Lạt, Sa Pa)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="form-actions">
+                        <button type="button" id="btnSubmitAdvisor" class="btn btn-primary btn-lg">
+                            <span class="btn-icon">🚀</span>
+                            <span class="btn-text">Bắt Đầu Phân Tích Với Google Search Grounding</span>
+                        </button>
+                        <button type="button" id="btnResetForm" class="btn btn-secondary">
+                            <span>Làm mới biểu mẫu</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Loading & Realtime Search Stepper -->
+            <div id="advisorLoadingBox" class="loading-box" style="display: none;">
+                <div class="loading-spinner"></div>
+                <h3 id="loadingStepTitle">Đang khởi tạo kết nối Google Search Grounding...</h3>
+                <p id="loadingStepDesc">Hệ thống gửi truy vấn đến mô hình Gemini để tra cứu thông tin thời gian thực từ Internet.</p>
+                
+                <div class="grounding-stepper">
+                    <div class="step-node active" id="stepNode1">
+                        <div class="node-circle">1</div>
+                        <div class="node-label">Tìm kiếm Internet</div>
+                    </div>
+                    <div class="step-line" id="stepLine1"></div>
+                    <div class="step-node" id="stepNode2">
+                        <div class="node-circle">2</div>
+                        <div class="node-label">Quét tài liệu uy tín</div>
+                    </div>
+                    <div class="step-line" id="stepLine2"></div>
+                    <div class="step-node" id="stepNode3">
+                        <div class="node-circle">3</div>
+                        <div class="node-label">Đối chiếu & Kiểm chứng</div>
+                    </div>
+                    <div class="step-line" id="stepLine3"></div>
+                    <div class="step-node" id="stepNode4">
+                        <div class="node-circle">4</div>
+                        <div class="node-label">Xuất báo cáo khoa học</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Banner -->
+            <div id="advisorErrorBox" class="error-box" style="display: none;">
+                <div class="error-icon">⚠️</div>
+                <div class="error-content">
+                    <h3 id="errorTitle">Không thể thực hiện tra cứu AI</h3>
+                    <p id="errorMessage">Vui lòng kiểm tra lại cấu hình kết nối.</p>
+                    <div id="errorActions" class="error-actions"></div>
+                </div>
+            </div>
+
+            <!-- ========================================================
+                 REPORT CONTAINER (GIAO DIỆN KẾT QUẢ THEO YÊU CẦU MỤC 4)
+                 ======================================================== -->
+            <div id="advisorReportContainer" class="report-container" style="display: none;">
+                
+                <!-- Report Header & Plant Identity -->
+                <div class="report-header-card">
+                    <div class="plant-identity">
+                        <div class="plant-avatar" id="reportPlantAvatar">🌱</div>
+                        <div class="plant-names">
+                            <div class="header-tags-row">
+                                <div class="verified-tag" id="reportVerifiedBadge">
+                                    <span class="tag-icon">🛡️</span> Dữ Liệu Đã Qua Kiểm Chứng Khoa Học
+                                </div>
+                                <div class="cache-badge" id="reportCacheBadge" style="display: none;">
+                                    <span class="cache-icon">📦</span> Đã Tải Từ Bộ Nhớ Đệm (Tiết Kiệm 0đ)
+                                </div>
+                            </div>
+                            <h1 id="reportPlantName">Rau Cải Xanh (Brassica juncea)</h1>
+                            <p class="botanical-meta" id="reportPlantMeta">
+                                <span><strong>Khoa học:</strong> <i>Brassica juncea</i></span> •
+                                <span><strong>Họ:</strong> Thập tự (Brassicaceae)</span> •
+                                <span><strong>Vụ trồng thích hợp:</strong> Thu - Đông - Xuân</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="report-top-actions">
+                        <button class="btn btn-sm btn-outline-secondary" id="btnForceRefresh" style="display: none;" title="Buộc gọi Google Search tìm kiếm lại nếu cần số liệu mới nhất">
+                            <span>🔄 Tra Cứu Lại (Bỏ qua Cache)</span>
+                        </button>
+                        <button class="btn btn-outline-green" id="btnSaveToGarden">
+                            <span>➕ Thêm Vào Vườn Của Tôi</span>
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="window.print()">
+                            <span>🖨️ In Báo Cáo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Parameters Table & Ranges (Yêu cầu Mục 2 & Mục 4) -->
+                <div class="report-grid">
+                    
+                    <!-- Left Column: Parameters Table -->
+                    <div class="card param-table-card">
+                        <div class="card-header">
+                            <h3>📊 Bảng Điều Kiện Môi Trường Khuyến Nghị</h3>
+                            <span class="badge-source">Gắn kèm trích dẫn khoa học</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="conditions-table" id="conditionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Yếu Tố Môi Trường</th>
+                                        <th>Khoảng An Toàn</th>
+                                        <th>Khoảng Tối Ưu</th>
+                                        <th>Ghi Chú Kỹ Thuật</th>
+                                        <th>Nguồn</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="conditionsTableBody">
+                                    <!-- Dynamic rows inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Visual Range Gauges (Biểu đồ các khoảng thông số) -->
+                    <div class="card param-charts-card">
+                        <div class="card-header">
+                            <h3>📈 Biểu Đồ Trực Quan Dải Thông Số</h3>
+                            <span class="badge-optimal">Vùng xanh là tối ưu</span>
+                        </div>
+                        <div class="gauges-container" id="gaugesContainer">
+                            <!-- Temperature gauge -->
+                            <div class="gauge-item">
+                                <div class="gauge-header">
+                                    <span class="gauge-title">🌡️ Nhiệt độ môi trường</span>
+                                    <span class="gauge-value" id="gaugeTempVal">18°C – 22°C</span>
+                                </div>
+                                <div class="range-bar">
+                                    <div class="range-zone zone-cold" style="width: 25%;" title="Quá lạnh: Sinh trưởng chậm">Dưới 12°C</div>
+                                    <div class="range-zone zone-optimal" style="width: 45%;" title="Khoảng tối ưu cho cây">15°C – 24°C (Tối ưu)</div>
+                                    <div class="range-zone zone-hot" style="width: 30%;" title="Quá nóng: Dễ đắng lá, trổ ngồng sớm">Trên 28°C</div>
+                                    <div class="needle-indicator" id="tempNeedle" style="left: 48%;" title="Khuyến nghị hiện tại"></div>
+                                </div>
+                                <div class="gauge-caption">Nhiệt độ tối ưu giúp cây phát triển lá dày, giòn ngọt và tích lũy dưỡng chất cao nhất.</div>
+                            </div>
+
+                            <!-- Soil Moisture gauge -->
+                            <div class="gauge-item">
+                                <div class="gauge-header">
+                                    <span class="gauge-title">💧 Độ ẩm đất</span>
+                                    <span class="gauge-value" id="gaugeSoilMoistureVal">70% – 80%</span>
+                                </div>
+                                <div class="range-bar">
+                                    <div class="range-zone zone-dry" style="width: 30%;" title="Đất khô: Héo rũ, xơ cứng">Dưới 50%</div>
+                                    <div class="range-zone zone-optimal" style="width: 40%;" title="Ẩm độ tối ưu">65% – 80% (Tối ưu)</div>
+                                    <div class="range-zone zone-wet" style="width: 30%;" title="Úng nước: Thối rễ">Trên 85%</div>
+                                    <div class="needle-indicator" id="soilNeedle" style="left: 55%;"></div>
+                                </div>
+                                <div class="gauge-caption">Đất tơi xốp, giữ ẩm tốt nhưng tuyệt đối không để đọng nước đáy chậu quá 2 giờ.</div>
+                            </div>
+
+                            <!-- Air Humidity gauge -->
+                            <div class="gauge-item">
+                                <div class="gauge-header">
+                                    <span class="gauge-title">☁️ Độ ẩm không khí</span>
+                                    <span class="gauge-value" id="gaugeAirHumidityVal">65% – 75%</span>
+                                </div>
+                                <div class="range-bar">
+                                    <div class="range-zone zone-dry" style="width: 25%;">Dưới 50%</div>
+                                    <div class="range-zone zone-optimal" style="width: 50%;">60% – 80% (Tối ưu)</div>
+                                    <div class="range-zone zone-wet" style="width: 25%;">Trên 85%</div>
+                                    <div class="needle-indicator" id="airNeedle" style="left: 52%;"></div>
+                                </div>
+                                <div class="gauge-caption">Độ ẩm cao trên 85% kết hợp nhiệt độ cao làm bùng phát bệnh nấm sương mai và vi khuẩn thối nhũn.</div>
+                            </div>
+
+                            <!-- Light Requirement gauge -->
+                            <div class="gauge-item">
+                                <div class="gauge-header">
+                                    <span class="gauge-title">☀️ Nhu cầu ánh sáng</span>
+                                    <span class="gauge-value" id="gaugeLightVal">4 – 6 giờ nắng nhẹ (15k – 25k Lux)</span>
+                                </div>
+                                <div class="range-bar">
+                                    <div class="range-zone zone-low" style="width: 30%;">Thiếu sáng (Vống cao)</div>
+                                    <div class="range-zone zone-optimal" style="width: 45%;">Tán xạ / Nắng nhẹ (Tối ưu)</div>
+                                    <div class="range-zone zone-high" style="width: 25%;">Nắng gắt (Cháy mép lá)</div>
+                                    <div class="needle-indicator" id="lightNeedle" style="left: 50%;"></div>
+                                </div>
+                                <div class="gauge-caption">Ưa sáng vừa phải, thích hợp bóng râm nhẹ vào buổi trưa hè tại ban công hoặc sân thượng.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Growth Stage Guidance & Watering Details (Mục 2) -->
+                <div class="card detail-guidance-card">
+                    <div class="card-header">
+                        <h3>🌱 Hướng Dẫn Chăm Sóc Theo Giai Đoạn & Lượng Nước Tưới</h3>
+                        <span class="badge-stage" id="reportStageBadge">Giai đoạn: Sinh trưởng thân lá</span>
+                    </div>
+                    <div class="guidance-grid">
+                        <div class="guidance-box">
+                            <div class="g-box-header">
+                                <span class="g-icon">💧</span>
+                                <h4>Kỹ Thuật & Tần Suất Tưới Nước</h4>
+                            </div>
+                            <div class="g-box-content" id="reportWateringGuide">
+                                <!-- Dynamic watering content -->
+                            </div>
+                        </div>
+
+                        <div class="guidance-box">
+                            <div class="g-box-header">
+                                <span class="g-icon">🌿</span>
+                                <h4>Chăm Sóc & Dinh Dưỡng Theo Giai Đoạn</h4>
+                            </div>
+                            <div class="g-box-content" id="reportStageCareGuide">
+                                <!-- Dynamic stage care content -->
+                            </div>
+                        </div>
+
+                        <div class="guidance-box">
+                            <div class="g-box-header">
+                                <span class="g-icon">🌬️</span>
+                                <h4>Yêu Cầu Thông Gió & Môi Trường</h4>
+                            </div>
+                            <div class="g-box-content" id="reportVentilationGuide">
+                                <!-- Dynamic ventilation content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Environmental Issues & Disease Warnings (Mục 2: Vấn đề gặp phải khi sai lệch) -->
+                <div class="card warning-card">
+                    <div class="card-header">
+                        <h3>⚠️ Vấn Đề Thường Gặp Khi Môi Trường Không Phù Hợp</h3>
+                        <span class="badge-risk">Rủi ro & Biện pháp phòng trị nông nghiệp sạch</span>
+                    </div>
+                    <div class="issues-list" id="reportIssuesList">
+                        <!-- Dynamic issues inserted here -->
+                    </div>
+                </div>
+
+                <!-- ====================================================
+                     SECTION 3: KIỂM CHỨNG THÔNG TIN (YÊU CẦU BẮT BUỘC)
+                     ==================================================== -->
+                <div class="card verification-master-card">
+                    <div class="card-header">
+                        <div class="verif-title-wrap">
+                            <span class="verif-icon">🛡️</span>
+                            <div>
+                                <h3>Kiểm Chứng Thông Tin & Đối Chiếu Khoa Học</h3>
+                                <p class="sub-text">Đảm bảo tính trung thực, không suy đoán số liệu, gắn nguồn trích dẫn từ các cơ quan uy tín</p>
+                            </div>
+                        </div>
+                        <div class="reliability-score-badge" id="reportReliabilityBadge">
+                            <span class="score-icon">★</span>
+                            <span class="score-text">Độ tin cậy: CAO (92%)</span>
+                        </div>
+                    </div>
+
+                    <!-- 2-Box Comparison: Verified Evidence vs AI Synthesis -->
+                    <div class="verif-comparison-grid">
+                        <!-- Box A: Verified Facts from Scientific Documents -->
+                        <div class="verif-box box-verified">
+                            <div class="v-box-header">
+                                <span class="v-badge v-badge-fact">🟢 Dữ Liệu Được Tài Liệu Xác Nhận (Verified Facts)</span>
+                            </div>
+                            <div class="v-box-content" id="reportVerifiedFacts">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Box B: AI Synthesis & Advisory Opinions -->
+                        <div class="verif-box box-opinion">
+                            <div class="v-box-header">
+                                <span class="v-badge v-badge-opinion">🟣 Nhận Định & Khuyến Nghị Tổng Hợp Của AI</span>
+                            </div>
+                            <div class="v-box-content" id="reportAiOpinions">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cross-Source Divergence Analysis (Đối chiếu sự khác biệt giữa các nguồn) -->
+                    <div class="source-divergence-box" id="divergenceBox">
+                        <div class="d-header">
+                            <span class="d-icon">⚖️</span>
+                            <h4>Đối Chiếu Khác Biệt Giữa Các Nguồn Tài Liệu & Điều Kiện Áp Dụng</h4>
+                        </div>
+                        <div class="d-content" id="reportDivergenceContent">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Sources Table / List (Mục 3: Hiển thị tên, tổ chức, đường dẫn, ngày xuất bản) -->
+                    <div class="sources-list-section">
+                        <h4>📚 Danh Mục Nguồn Tham Khảo Đã Đối Chiếu (Grounding Citations):</h4>
+                        <div class="table-responsive">
+                            <table class="sources-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 60px;">Mã</th>
+                                        <th>Tên Tài Liệu / Đề Tài Nghiên Cứu</th>
+                                        <th>Cơ Quan / Tổ Chức Phát Hành</th>
+                                        <th>Đường Dẫn Kiểm Chứng (URL)</th>
+                                        <th>Ngày / Phiên Bản</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportSourcesTableBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Reliability Evaluation & Limitations (Mục 4: Đánh giá độ tin cậy và hạn chế) -->
+                    <div class="limitations-banner" id="reportLimitationsBanner">
+                        <div class="lim-title">📌 Đánh giá độ tin cậy và những hạn chế thực tế:</div>
+                        <ul id="reportLimitationsList">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 2: VƯỜN CỦA TÔI (MY GARDEN - GIỮ LẠI CHỨC NĂNG CŨ)
+             ======================================================== -->
+
+        <section class="tab-pane" id="tab-plant-library">
+            <div class="advisor-hero">
+                <div class="advisor-hero-text">
+                    <div class="badge-tag">🌱 DỮ LIỆU DO NGƯỜI DÙNG QUẢN LÝ</div>
+                    <h1>Thư Viện Dữ Liệu Cây Trồng</h1>
+                    <p>Tự nhập thông số có nguồn tham khảo, lưu trên trình duyệt và đánh giá điều kiện trồng mà không cần API.</p>
+                </div>
+            </div>
+            <div class="card manual-data-card">
+                <div class="card-header"><h2><span class="section-num">1</span> Thêm hoặc chỉnh sửa dữ liệu cây</h2></div>
+                <form id="manualPlantForm" class="manual-plant-form">
+                    <input type="hidden" id="manualPlantId">
+                    <div class="form-row">
+                        <div class="form-group"><label for="manualPlantName">Tên cây *</label><input id="manualPlantName" required maxlength="100" placeholder="Ví dụ: Cải xanh"></div>
+                        <div class="form-group"><label for="manualScientificName">Tên khoa học</label><input id="manualScientificName" maxlength="120" placeholder="Ví dụ: Brassica juncea"></div>
+                        <div class="form-group"><label for="manualStage">Giai đoạn sinh trưởng *</label><input id="manualStage" required maxlength="100" placeholder="Ví dụ: Cây con"></div>
+                    </div>
+                    <h3>Khoảng thông số khuyến nghị</h3>
+                    <p class="manual-help">Nhập cận dưới và cận trên theo cùng phương pháp đo. Nếu chưa có căn cứ, để trống cả hai ô của yếu tố đó.</p>
+                    <div class="manual-range-grid">
+                        <div class="manual-range-item"><strong>🌡️ Nhiệt độ (°C)</strong><div class="manual-range-inputs"><input id="manualTempMin" type="number" step="any" placeholder="Thấp nhất"><input id="manualTempMax" type="number" step="any" placeholder="Cao nhất"></div></div>
+                        <div class="manual-range-item"><strong>💧 Độ ẩm đất (%)</strong><div class="manual-range-inputs"><input id="manualSoilMin" type="number" step="any" placeholder="Thấp nhất"><input id="manualSoilMax" type="number" step="any" placeholder="Cao nhất"></div></div>
+                        <div class="manual-range-item"><strong>☁️ Độ ẩm không khí (%)</strong><div class="manual-range-inputs"><input id="manualAirMin" type="number" step="any" placeholder="Thấp nhất"><input id="manualAirMax" type="number" step="any" placeholder="Cao nhất"></div></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="manualLight">Nhu cầu ánh sáng</label><input id="manualLight" maxlength="180" placeholder="Số giờ, cường độ hoặc mô tả"></div>
+                        <div class="form-group"><label for="manualVentilation">Thông gió</label><input id="manualVentilation" maxlength="180" placeholder="Mô tả nhu cầu thông gió"></div>
+                        <div class="form-group"><label for="manualWatering">Nước tưới</label><input id="manualWatering" maxlength="180" placeholder="Cách tưới, điều kiện cần tưới"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="manualSoilType">Đất / giá thể</label><input id="manualSoilType" maxlength="180"></div>
+                        <div class="form-group"><label for="manualConditions">Điều kiện áp dụng</label><input id="manualConditions" maxlength="180" placeholder="Giống, vùng khí hậu, nhà kính..."></div>
+                    </div>
+                    <div class="form-group"><label for="manualSource">Nguồn tài liệu / cách xác định số liệu *</label><textarea id="manualSource" required rows="3" maxlength="1200" placeholder="Tên tài liệu, cơ quan/tác giả, năm, URL; hoặc thiết bị và cách hiệu chuẩn nếu là số liệu tự đo."></textarea></div>
+                    <div class="form-group"><label for="manualNotes">Ghi chú</label><textarea id="manualNotes" rows="2" maxlength="800"></textarea></div>
+                    <div class="manual-actions"><button type="submit" class="btn btn-primary" id="manualSaveButton">💾 Lưu dữ liệu cây</button><button type="button" class="btn btn-secondary" id="manualResetButton">Làm mới biểu mẫu</button></div>
+                </form>
+            </div>
+            <div class="card manual-data-card">
+                <div class="card-header"><h2><span class="section-num">2</span> Thư viện cây dùng chung</h2><div class="manual-library-actions"><button type="button" class="btn btn-outline-green btn-sm" id="manualExportButton">Xuất JSON</button><button type="button" class="btn btn-outline-green btn-sm" id="manualImportButton">Nhập JSON</button><input type="file" id="manualImportFile" accept=".json,application/json" hidden></div></div>
+                <input type="search" id="manualSearch" placeholder="Tìm theo tên cây, tên khoa học hoặc giai đoạn..." class="manual-search">
+                <div id="manualPlantList" class="manual-plant-list"></div>
+            </div>
+            <div class="card manual-data-card">
+                <div class="card-header"><h2><span class="section-num">3</span> Đánh giá điều kiện môi trường</h2><span class="card-hint">So sánh bằng quy tắc, không gọi AI hoặc Internet.</span></div>
+                <div class="form-row">
+                    <div class="form-group"><label for="manualAnalyzePlant">Chọn cây</label><select id="manualAnalyzePlant"><option value="">Chưa có dữ liệu cây</option></select></div>
+                    <div class="form-group"><label for="manualCurrentTemp">Nhiệt độ hiện tại (°C)</label><input id="manualCurrentTemp" type="number" step="any"></div>
+                    <div class="form-group"><label for="manualCurrentSoil">Độ ẩm đất hiện tại (%)</label><input id="manualCurrentSoil" type="number" step="any"></div>
+                    <div class="form-group"><label for="manualCurrentAir">Độ ẩm không khí hiện tại (%)</label><input id="manualCurrentAir" type="number" step="any"></div>
+                </div>
+                <button type="button" class="btn btn-primary" id="manualAnalyzeButton">📊 Phân tích điều kiện trồng</button>
+                <div id="manualAnalysisResult" class="manual-analysis-result" aria-live="polite"></div>
+            </div>
+            <div class="manual-data-note"><strong>⚠️ Lưu ý:</strong> Kết quả chỉ đối chiếu số đo với khoảng bạn nhập, không phải chẩn đoán cây. Độ ẩm đất của cảm biến phải được hiệu chuẩn theo đất/giá thể và cùng phương pháp đo với dữ liệu tham chiếu.</div>
+        </section>
+
+        <section class="tab-pane" id="tab-garden">
+            <div class="pane-header">
+                <div>
+                    <h2>🏡 Danh Sách Cây Trồng Trong Vườn Của Bạn</h2>
+                    <p>Theo dõi tình trạng sức khỏe, độ ẩm đất và lịch tưới của từng chậu cây</p>
+                </div>
+                <button class="btn btn-primary" id="btnOpenAddPlantModal">
+                    <span>➕ Thêm Cây Mới Vào Vườn</span>
+                </button>
+            </div>
+
+            <!-- Garden Quick Stats -->
+            <div class="garden-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-green">🌱</div>
+                    <div class="stat-info">
+                        <div class="stat-num" id="statTotalPlants">3</div>
+                        <div class="stat-label">Tổng số cây trong vườn</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue">💧</div>
+                    <div class="stat-info">
+                        <div class="stat-num" id="statNeedWater">2</div>
+                        <div class="stat-label">Cây cần tưới hôm nay</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-emerald">🛡️</div>
+                    <div class="stat-info">
+                        <div class="stat-num" id="statHealthyRate">100%</div>
+                        <div class="stat-label">Tỷ lệ phát triển tốt</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Garden Plants Grid -->
+            <div class="garden-grid" id="gardenGrid">
+                <!-- Pre-populated plant cards will render here -->
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 3: LỊCH CHĂM SÓC & TƯỚI NƯỚC (SCHEDULE - CHỨC NĂNG CŨ)
+             ======================================================== -->
+        <section class="tab-pane" id="tab-schedule">
+            <div class="pane-header">
+                <div>
+                    <h2>💧 Lịch Trình Chăm Sóc & Tưới Nước Hôm Nay</h2>
+                    <p>Nhắc nhở thông minh dựa trên độ ẩm và nhu cầu sinh trưởng của cây trồng</p>
+                </div>
+                <div class="today-date-badge" id="todayDateBadge">Thứ Ba, 10 Tháng 11</div>
+            </div>
+
+            <div class="schedule-container">
+                <div class="schedule-day-column">
+                    <h3 class="col-title">🌅 Nhiệm vụ Buổi Sáng (06:00 - 08:30)</h3>
+                    <div class="tasks-list" id="morningTasksList">
+                        <!-- Morning tasks -->
+                    </div>
+                </div>
+
+                <div class="schedule-day-column">
+                    <h3 class="col-title">🌇 Nhiệm vụ Buổi Chiều (16:30 - 18:00)</h3>
+                    <div class="tasks-list" id="afternoonTasksList">
+                        <!-- Afternoon tasks -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 4: CẨM NANG BỆNH HỌC (HANDBOOK & PLANT HEALTH)
+             ======================================================== -->
+        <section class="tab-pane" id="tab-handbook">
+            <div class="pane-header">
+                <div>
+                    <h2>📖 Cẩm Nang Bệnh Học & Chăm Sóc Cây Trồng</h2>
+                    <p>Tra cứu nhanh nguyên nhân và cách xử lý bệnh hại phổ biến bằng biện pháp sinh học</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="handbookSearch" placeholder="Tìm kiếm bệnh (vàng lá, thối nhũn, bọ nhảy, rệp muội...)...">
+                </div>
+            </div>
+
+            <div class="card" style="margin: 16px 0; padding: 18px;">
+                <h3>➕ Thêm bệnh mới vào thư viện dùng chung</h3>
+                <p class="card-hint">Bệnh được lưu trên máy chủ để mọi thiết bị truy cập GreenCare cùng xem được. Thao tác này không làm thay đổi vườn cây cá nhân.</p>
+                <form id="sharedDiseaseForm" class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group"><label for="newDiseaseTitle">Tên bệnh / sâu hại *</label><input id="newDiseaseTitle" required maxlength="180" placeholder="Ví dụ: Bệnh phấn trắng"></div>
+                        <div class="form-group"><label for="newDiseaseIcon">Biểu tượng</label><input id="newDiseaseIcon" maxlength="8" placeholder="🦠"></div>
+                    </div>
+                    <div class="form-group"><label for="newDiseaseTarget">Cây bị ảnh hưởng *</label><input id="newDiseaseTarget" required maxlength="300" placeholder="Ví dụ: Dưa leo, bí đỏ, hoa hồng"></div>
+                    <div class="form-group"><label for="newDiseaseSymptoms">Triệu chứng nhận biết *</label><textarea id="newDiseaseSymptoms" required rows="2" maxlength="1500"></textarea></div>
+                    <div class="form-group"><label for="newDiseaseRemedy">Cách phòng trị / xử lý *</label><textarea id="newDiseaseRemedy" required rows="3" maxlength="2000"></textarea></div>
+                    <button type="submit" class="btn btn-primary">💾 Lưu bệnh vào thư viện chung</button>
+                </form>
+            </div>
+            <div class="handbook-grid" id="handbookGrid">
+                <!-- Handbook cards populated dynamically -->
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 5: CẤU HÌNH API, CHI PHÍ & ĐIỀU KHOẢN (MỤC 5 CÔNG NGHỆ)
+             ======================================================== -->
+        <section class="tab-pane" id="tab-settings">
+            <div class="pane-header">
+                <div>
+                    <h2>⚙️ Cấu Hình Backend AI, Chi Phí & Điều Khoản Sử Dụng</h2>
+                    <p>Quản lý biến môi trường bảo mật, trạng thái kết nối Google Search Grounding và ước tính hạn mức</p>
+                </div>
+            </div>
+
+            <div class="settings-grid">
+                <!-- Server & API Connection Status -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🔌 Trạng Thái Máy Chủ Backend</h3>
+                        <button class="btn btn-sm btn-outline-green" id="btnCheckStatus">Kiểm Tra Lại</button>
+                    </div>
+                    <div class="settings-body">
+                        <div class="status-row">
+                            <span>Địa chỉ Backend nội bộ:</span>
+                            <code class="code-badge">http://localhost:3000</code>
+                        </div>
+                        <div class="status-row">
+                            <span>Chế độ chi phí:</span>
+                            <span class="cost-safe-tag">🛡️ Tiết Kiệm (Free Tier Only - Không phát sinh cước)</span>
+                        </div>
+                        <div class="status-row">
+                            <span>Hạn mức an toàn mỗi ngày:</span>
+                            <code class="code-badge" id="settingQuotaText">Tối đa 25 lượt / ngày</code>
+                        </div>
+                        <div class="status-row">
+                            <span>Cơ chế bảo mật API Key:</span>
+                            <span class="security-tag">🔒 Lưu trong biến môi trường server (.env), tuyệt đối không lộ ở client</span>
+                        </div>
+                        <div class="status-row">
+                            <span>Mô hình AI:</span>
+                            <code class="code-badge">gemini-2.5-flash (Ưu tiên Free Tier cao nhất)</code>
+                        </div>
+                        <div class="status-row">
+                            <span>Trạng thái API Key máy chủ:</span>
+                            <span id="apiKeyStatusBadge" class="key-status-badge">Đang kiểm tra...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cost-Saving Guarantees Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🛡️ Cam Kết & Cơ Chế Tiết Kiệm Chi Phí</h3>
+                    </div>
+                    <div class="settings-body">
+                        <ul class="cost-rules-list">
+                            <li><strong>1. Ưu tiên Hạn Mức Miễn Phí:</strong> Cấu hình mặc định sử dụng mô hình Gemini 2.5 Flash / 1.5 Flash có hạn mức miễn phí 1.500 lượt/ngày.</li>
+                            <li><strong>2. Không Tự Bật Thanh Toán:</strong> Không cấu hình phương thức thanh toán tự động, không có quyền nâng gói trả phí.</li>
+                            <li><strong>3. Không Gọi AI Ngầm:</strong> Không chạy quét nền, không tự động tra cứu khi gõ phím; chỉ gọi API khi người dùng bấm nút phân tích.</li>
+                            <li><strong>4. Bộ Nhớ Đệm Thông Minh (Smart Cache):</strong> Lưu trữ kết quả trong 72 giờ; tra cứu lại cùng một loại cây không tốn bất kỳ lượt gọi API nào.</li>
+                            <li><strong>5. Cảnh Báo Sớm Hạn Mức:</strong> Tự động cảnh báo khi sử dụng đến 80% hạn mức ngày để người dùng chủ động điều tiết.</li>
+                            <li><strong>6. Minh Bạch Khi Hết Hạn Mức:</strong> Nếu API chạm giới hạn 429, hệ thống báo lỗi rõ ràng, tuyệt đối không bịa đặt hay giả lập số liệu.</li>
+                            <li><strong>7. Chức Năng Độc Lập 100%:</strong> Các chức năng Vườn Cây, Lịch Tưới và Cẩm Nang Bệnh học vẫn hoạt động bình thường kể cả khi hết hạn mức AI.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Setup Guide for .env -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🔑 Hướng Dẫn Cấu Hình Biến Môi Trường (.env)</h3>
+                    </div>
+                    <div class="settings-body">
+                        <ol class="setup-steps">
+                            <li>Lấy khóa API Gemini miễn phí tại: <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio (aistudio.google.com)</a></li>
+                            <li>Mở tệp <code class="code-badge">greencare/.env</code> trong thư mục dự án.</li>
+                            <li>Điền khóa vào biến <code class="code-badge">GEMINI_API_KEY=AIzaSy...</code> và lưu tệp.</li>
+                            <li>Chạy tệp <code class="code-badge">start_server.bat</code> để khởi động backend.</li>
+                        </ol>
+                        <div class="alert-info-box">
+                            <strong>💡 Lưu ý an toàn:</strong> Khóa API không bao giờ được ghi vào tệp HTML hay JavaScript phía trình duyệt để tuân thủ nghiêm ngặt quy định bảo mật hệ thống.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Costs & Terms of Use (Mục 5: Kiểm tra điều khoản & chi phí) -->
+                <div class="card full-width">
+                    <div class="card-header">
+                        <h3>📋 Điều Khoản Sử Dụng & Chi Phí Google Search Grounding</h3>
+                    </div>
+                    <div class="settings-body">
+                        <div class="pricing-table-wrap">
+                            <table class="pricing-table">
+                                <thead>
+                                    <tr>
+                                        <th>Loại Chi Phí</th>
+                                        <th>Hạn Mức Miễn Phí (Free Tier)</th>
+                                        <th>Mức Giá Có Phí (Pay-as-you-go)</th>
+                                        <th>Ghi Chú Về Quyền Riêng Tư & Dữ Liệu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Google Search Grounding</strong></td>
+                                        <td><span class="text-green font-bold">5.000 lượt tra cứu / tháng</span> (Gemini 3+) hoặc 1.500 lượt / ngày (Gemini 2.5)</td>
+                                        <td>$14 / 1.000 lượt tra cứu (sau khi vượt miễn phí)</td>
+                                        <td>Dữ liệu tra cứu và câu hỏi không bị sử dụng để huấn luyện mô hình ở gói thương mại.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Token Gemini 2.5 / 1.5 Flash</strong></td>
+                                        <td>15 RPM (yêu cầu/phút), 1.500 RPD (yêu cầu/ngày)</td>
+                                        <td>$0.075 / 1M input tokens, $0.30 / 1M output tokens</td>
+                                        <td>Độ trễ thấp (sub-second), thích hợp cho hệ thống tư vấn tương tác trực tiếp.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL: THÊM CÂY MỚI THỦ CÔNG -->
+    <div class="modal-overlay" id="addPlantModal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>➕ Thêm Cây Trồng Vào Vườn Của Bạn</h3>
+                <button class="modal-close" id="btnCloseModal">&times;</button>
+            </div>
+            <form id="addPlantForm" class="modal-form">
+                <div class="form-group">
+                    <label>Tên cây trồng:</label>
+                    <input type="text" id="modalPlantName" placeholder="Ví dụ: Rau mồng tơi, Cây trầu bà..." required>
+                </div>
+                <div class="form-group">
+                    <label>Vị trí trồng:</label>
+                    <select id="modalPlantLocation">
+                        <option value="Ban công">Ban công</option>
+                        <option value="Sân thượng">Sân thượng</option>
+                        <option value="Vườn trước nhà">Vườn trước nhà</option>
+                        <option value="Phòng khách">Phòng khách</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Chu kỳ tưới:</label>
+                    <select id="modalPlantWatering">
+                        <option value="1 lần/ngày">1 lần/ngày (Sáng sớm)</option>
+                        <option value="2 lần/ngày">2 lần/ngày (Sáng sớm & Chiều mát)</option>
+                        <option value="2 ngày/lần">2 ngày/lần</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Lưu Vào Vườn</button>
+                    <button type="button" class="btn btn-secondary" id="btnCancelModal">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <strong>GreenCare Smart Gardening System</strong> – Tích hợp AI Plant Advisor với Google Search Grounding.
+            </div>
+            <div class="footer-right">
+                Được phát triển chuẩn mực theo tiêu chuẩn Nông nghiệp & Dữ liệu khoa học Việt Nam.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
